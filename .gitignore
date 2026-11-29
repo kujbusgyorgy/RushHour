@@ -1,0 +1,38 @@
+# Maven által generált fájlok
+target/
+*.class
+*.jar
+
+# IntelliJ IDEA beállításai
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse beállításai
+.settings/
+.classpath
+.project
+
+# Visual Studio Code beállításai
+.vscode/
+
+# Naplófájlok
+*.log
+
+# SQLite adatbázisfájlok
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Mentett játékállás
+save.txt
+
+# Operációs rendszer által generált fájlok
+.DS_Store
+Thumbs.db
+
+# Ideiglenes fájlok
+*.tmp

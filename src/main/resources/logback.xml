@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- A naplófájl nevének megadása. -->
+    <property name="LOG_FILE" value="rushhour.log"/>
+
+    <!-- A naplóüzenetek fájlba írásának beállítása. -->
+    <appender name="FILE"
+              class="ch.qos.logback.core.FileAppender">
+
+        <!-- A naplófájl elérési útja. -->
+        <file>${LOG_FILE}</file>
+
+        <!-- A korábbi naplóbejegyzések megőrzése. -->
+        <append>true</append>
+
+        <!-- A naplóüzenetek formátumának meghatározása. -->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger - %msg%n</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- INFO szintű és annál súlyosabb események naplózása. -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
