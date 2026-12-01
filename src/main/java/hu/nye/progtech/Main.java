@@ -1,15 +1,21 @@
 package hu.nye.progtech;
 
-// A program belépési pontját tartalmazó osztály.
+/**
+ * A Rush Hour program belépési pontja.
+ */
 public class Main {
 
-    // A program futtatása innen indul.
-    public static void main(String[] args) {
+  /**
+   * Elindítja a Rush Hour játékot.
+   *
+   * @param args a parancssori argumentumok
+   */
+  public static void main(String[] args) {
 
-        // Létrehozzuk a játékot vezérlő objektumot.
-        Game game = new Game();
+    // Létrehozzuk a játék objektumát.
+    Game game = new Game();
 
-        // Elindítjuk a játékot.
-        game.start();
-    }
+    // Elindítjuk a játékot.
+    game.start();
+  }
 }

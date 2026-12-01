@@ -14,197 +14,197 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WinServiceTest {
 
-    private Board board;
-    private WinService winService;
-    private Player human;
-    private Player computer;
+  private Board board;
+  private WinService winService;
+  private Player human;
+  private Player computer;
 
-    // Minden teszt előtt létrehozzuk a kezdőállapotot.
-    @BeforeEach
-    void setUp() {
+  // Minden teszt előtt létrehozzuk a kezdőállapotot.
+  @BeforeEach
+  void setUp() {
 
-        board = new Board(6, 12);
-        winService = new WinService();
+    board = new Board(6, 12);
+    winService = new WinService();
 
-        // A két játékos létrehozása.
-        human = new Player("Jatekos", 'A', false);
-        computer = new Player("Szamitogep", 'B', true);
+    // A két játékos létrehozása.
+    human = new Player("Jatekos", 'A', false);
+    computer = new Player("Szamitogep", 'B', true);
 
-        // Az emberi játékos céljárműve.
-        board.addVehicle(new Vehicle(
-                'A', 2, Orientation.HORIZONTAL,
-                new Position(1, 1)));
+    // Az emberi játékos céljárműve.
+    board.addVehicle(new Vehicle(
+        'A', 2, Orientation.HORIZONTAL,
+        new Position(1, 1)));
 
-        // A számítógép céljárműve.
-        board.addVehicle(new Vehicle(
-                'B', 2, Orientation.HORIZONTAL,
-                new Position(4, 8)));
-    }
+    // A számítógép céljárműve.
+    board.addVehicle(new Vehicle(
+        'B', 2, Orientation.HORIZONTAL,
+        new Position(4, 8)));
+  }
 
-    // Az ember kijuthat, ha szabad a jobb oldali út.
-    @Test
-    void testHumanShouldExitWhenPathIsClear() {
+  // Az ember kijuthat, ha szabad a jobb oldali út.
+  @Test
+  void testHumanShouldExitWhenPathIsClear() {
 
-        assertTrue(winService.canExit(board, human));
-    }
+    assertTrue(winService.canExit(board, human));
+  }
 
-    // A számítógép kijuthat, ha szabad a bal oldali út.
-    @Test
-    void testComputerShouldExitWhenPathIsClear() {
+  // A számítógép kijuthat, ha szabad a bal oldali út.
+  @Test
+  void testComputerShouldExitWhenPathIsClear() {
 
-        assertTrue(winService.canExit(board, computer));
-    }
+    assertTrue(winService.canExit(board, computer));
+  }
 
-    // Az ember nem juthat ki, ha akadály van előtte.
-    @Test
-    void testHumanShouldNotExitWhenPathIsBlocked() {
+  // Az ember nem juthat ki, ha akadály van előtte.
+  @Test
+  void testHumanShouldNotExitWhenPathIsBlocked() {
 
-        board.addVehicle(new Vehicle(
-                'C', 3, Orientation.VERTICAL,
-                new Position(0, 5)));
+    board.addVehicle(new Vehicle(
+        'C', 3, Orientation.VERTICAL,
+        new Position(0, 5)));
 
-        assertFalse(winService.canExit(board, human));
-    }
+    assertFalse(winService.canExit(board, human));
+  }
 
-    // A számítógép nem juthat ki, ha akadály van előtte.
-    @Test
-    void testComputerShouldNotExitWhenPathIsBlocked() {
+  // A számítógép nem juthat ki, ha akadály van előtte.
+  @Test
+  void testComputerShouldNotExitWhenPathIsBlocked() {
 
-        board.addVehicle(new Vehicle(
-                'D', 2, Orientation.VERTICAL,
-                new Position(3, 4)));
+    board.addVehicle(new Vehicle(
+        'D', 2, Orientation.VERTICAL,
+        new Position(3, 4)));
 
-        assertFalse(winService.canExit(board, computer));
-    }
+    assertFalse(winService.canExit(board, computer));
+  }
 
-    // Az ember kijutásához szükséges távolság ellenőrzése.
-    @Test
-    void testHumanExitDistance() {
+  // Az ember kijutásához szükséges távolság ellenőrzése.
+  @Test
+  void testHumanExitDistance() {
 
-        assertEquals(11,
-                winService.getExitDistance(board, human));
-    }
+    assertEquals(11,
+        winService.getExitDistance(board, human));
+  }
 
-    // A számítógép kijutási távolságának ellenőrzése.
-    @Test
-    void testComputerExitDistance() {
+  // A számítógép kijutási távolságának ellenőrzése.
+  @Test
+  void testComputerExitDistance() {
 
-        assertEquals(-10,
-                winService.getExitDistance(board, computer));
-    }
+    assertEquals(-10,
+        winService.getExitDistance(board, computer));
+  }
 
-    // Az ember győztes lépésének ellenőrzése.
-    @Test
-    void testHumanWinningMove() {
+  // Az ember győztes lépésének ellenőrzése.
+  @Test
+  void testHumanWinningMove() {
 
-        Move move = new Move('A', 11);
+    Move move = new Move('A', 11);
 
-        assertTrue(winService.isWinningMove(
-                board, human, move));
-    }
+    assertTrue(winService.isWinningMove(
+        board, human, move));
+  }
 
-    // A számítógép győztes lépésének ellenőrzése.
-    @Test
-    void testComputerWinningMove() {
+  // A számítógép győztes lépésének ellenőrzése.
+  @Test
+  void testComputerWinningMove() {
 
-        Move move = new Move('B', -10);
+    Move move = new Move('B', -10);
 
-        assertTrue(winService.isWinningMove(
-                board, computer, move));
-    }
+    assertTrue(winService.isWinningMove(
+        board, computer, move));
+  }
 
-    // Másik játékos járművével nem lehet győzni.
-    @Test
-    void testWrongVehicleShouldNotWin() {
+  // Másik játékos járművével nem lehet győzni.
+  @Test
+  void testWrongVehicleShouldNotWin() {
 
-        Move move = new Move('B', -10);
+    Move move = new Move('B', -10);
 
-        assertFalse(winService.isWinningMove(
-                board, human, move));
-    }
+    assertFalse(winService.isWinningMove(
+        board, human, move));
+  }
 
-    // Nem megfelelő távolsággal nem lehet győzni.
-    @Test
-    void testWrongDistanceShouldNotWin() {
+  // Nem megfelelő távolsággal nem lehet győzni.
+  @Test
+  void testWrongDistanceShouldNotWin() {
 
-        Move move = new Move('A', 5);
+    Move move = new Move('A', 5);
 
-        assertFalse(winService.isWinningMove(
-                board, human, move));
-    }
+    assertFalse(winService.isWinningMove(
+        board, human, move));
+  }
 
-    // Akadály esetén a győztes lépés érvénytelen.
-    @Test
-    void testBlockedPathShouldPreventWinningMove() {
+  // Akadály esetén a győztes lépés érvénytelen.
+  @Test
+  void testBlockedPathShouldPreventWinningMove() {
 
-        board.addVehicle(new Vehicle(
-                'C', 3, Orientation.VERTICAL,
-                new Position(0, 5)));
+    board.addVehicle(new Vehicle(
+        'C', 3, Orientation.VERTICAL,
+        new Position(0, 5)));
 
-        Move move = new Move('A', 11);
+    Move move = new Move('A', 11);
 
-        assertFalse(winService.isWinningMove(
-                board, human, move));
-    }
+    assertFalse(winService.isWinningMove(
+        board, human, move));
+  }
 
-    // Sikeres kijutáskor eltávolítjuk az A járművet.
-    @Test
-    void testHumanWinningMoveShouldRemoveVehicle() {
+  // Sikeres kijutáskor eltávolítjuk az A járművet.
+  @Test
+  void testHumanWinningMoveShouldRemoveVehicle() {
 
-        Move move = new Move('A', 11);
+    Move move = new Move('A', 11);
 
-        assertTrue(winService.executeWinningMove(
-                board, human, move));
+    assertTrue(winService.executeWinningMove(
+        board, human, move));
 
-        assertNull(board.findVehicle('A'));
-    }
+    assertNull(board.findVehicle('A'));
+  }
 
-    // Sikeres kijutáskor eltávolítjuk a B járművet.
-    @Test
-    void testComputerWinningMoveShouldRemoveVehicle() {
+  // Sikeres kijutáskor eltávolítjuk a B járművet.
+  @Test
+  void testComputerWinningMoveShouldRemoveVehicle() {
 
-        Move move = new Move('B', -10);
+    Move move = new Move('B', -10);
 
-        assertTrue(winService.executeWinningMove(
-                board, computer, move));
+    assertTrue(winService.executeWinningMove(
+        board, computer, move));
 
-        assertNull(board.findVehicle('B'));
-    }
+    assertNull(board.findVehicle('B'));
+  }
 
-    // Érvénytelen kijutáskor a jármű a táblán marad.
-    @Test
-    void testInvalidWinningMoveShouldKeepVehicle() {
+  // Érvénytelen kijutáskor a jármű a táblán marad.
+  @Test
+  void testInvalidWinningMoveShouldKeepVehicle() {
 
-        Move move = new Move('A', 3);
+    Move move = new Move('A', 3);
 
-        assertFalse(winService.executeWinningMove(
-                board, human, move));
+    assertFalse(winService.executeWinningMove(
+        board, human, move));
 
-        assertNotNull(board.findVehicle('A'));
-    }
+    assertNotNull(board.findVehicle('A'));
+  }
 
-    // Nem létező céljármű nem juthat ki.
-    @Test
-    void testMissingVehicleShouldNotExit() {
+  // Nem létező céljármű nem juthat ki.
+  @Test
+  void testMissingVehicleShouldNotExit() {
 
-        board.removeVehicle('A');
+    board.removeVehicle('A');
 
-        assertFalse(winService.canExit(board, human));
+    assertFalse(winService.canExit(board, human));
 
-        assertEquals(0,
-                winService.getExitDistance(board, human));
-    }
+    assertEquals(0,
+        winService.getExitDistance(board, human));
+  }
 
-    // Függőleges jármű nem juthat ki oldalsó kijáraton.
-    @Test
-    void testVerticalVehicleShouldNotExit() {
+  // Függőleges jármű nem juthat ki oldalsó kijáraton.
+  @Test
+  void testVerticalVehicleShouldNotExit() {
 
-        board.removeVehicle('A');
+    board.removeVehicle('A');
 
-        board.addVehicle(new Vehicle(
-                'A', 2, Orientation.VERTICAL,
-                new Position(1, 1)));
+    board.addVehicle(new Vehicle(
+        'A', 2, Orientation.VERTICAL,
+        new Position(1, 1)));
 
-        assertFalse(winService.canExit(board, human));
-    }
+    assertFalse(winService.canExit(board, human));
+  }
 }

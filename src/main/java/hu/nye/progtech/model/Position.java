@@ -1,27 +1,66 @@
 package hu.nye.progtech.model;
 
-// Egy pozíciót tárol a játéktáblán.
-public class Position {
+import java.util.Objects;
 
-    // A pozíció sorának száma.
-    private final int row;
+/**
+ * Egy megváltoztathatatlan pozíciót tárol a játéktáblán.
+ */
+public final class Position {
 
-    // A pozíció oszlopának száma.
-    private final int column;
+  // A pozíció sorának száma.
+  private final int row;
 
-    // Konstruktor: létrehozza a pozíciót a megadott adatokkal.
-    public Position(int row, int column) {
-        this.row = row;
-        this.column = column;
+  // A pozíció oszlopának száma.
+  private final int column;
+
+  /**
+   * Létrehozza a pozíciót a megadott koordinátákkal.
+   *
+   * @param row a pozíció sorindexe
+   * @param column a pozíció oszlopindexe
+   */
+  public Position(int row, int column) {
+    this.row = row;
+    this.column = column;
+  }
+
+  // Visszaadja a sor számát.
+  public int getRow() {
+    return row;
+  }
+
+  // Visszaadja az oszlop számát.
+  public int getColumn() {
+    return column;
+  }
+
+  // Két pozíció tartalmi egyezését ellenőrzi.
+  @Override
+  public boolean equals(Object obj) {
+
+    // Ha ugyanaz az objektumpéldány, akkor egyenlők.
+    if (this == obj) {
+      return true;
     }
 
-    // Visszaadja a sor számát.
-    public int getRow() {
-        return row;
+    // Ellenőrizzük, hogy a másik objektum is Position típusú-e.
+    if (!(obj instanceof Position other)) {
+      return false;
     }
 
-    // Visszaadja az oszlop számát.
-    public int getColumn() {
-        return column;
-    }
+    // A két pozíció akkor egyenlő, ha a koordinátáik megegyeznek.
+    return row == other.row && column == other.column;
+  }
+
+  // A koordináták alapján előállítja a hashértéket.
+  @Override
+  public int hashCode() {
+    return Objects.hash(row, column);
+  }
+
+  // Szöveges formában visszaadja a pozíció adatait.
+  @Override
+  public String toString() {
+    return "Position{row=" + row + ", column=" + column + "}";
+  }
 }

@@ -170,9 +170,22 @@
 
                 <configuration>
                     <configLocation>google_checks.xml</configLocation>
-
                     <consoleOutput>true</consoleOutput>
+                    <failOnViolation>true</failOnViolation>
+                    <violationSeverity>warning</violationSeverity>
                 </configuration>
+
+                <!-- Automatikus ellenőrzés a Maven build során -->
+                <executions>
+                    <execution>
+                        <id>checkstyle-validation</id>
+                        <phase>validate</phase>
+
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- Surefire - JUnit-tesztek futtatása -->
